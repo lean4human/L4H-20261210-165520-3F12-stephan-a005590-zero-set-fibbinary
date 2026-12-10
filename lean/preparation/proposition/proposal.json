@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a\\colon\\mathbb{N}_0\\to\\mathbb{Z}$ be the sequence OEIS A005590, with $a(0)=0$ and $a(1)=1$.",
+      "id": "sequence-and-initial-values",
+      "lean_fragment": "def a005590 : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $k$, it satisfies $a(2k)=a(k)$",
+      "id": "even-recurrence",
+      "lean_fragment": "if (n + 2) % 2 = 0 then a005590 ((n + 2) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $k$, it satisfies $a(2k)=a(k)$ and $a(2k+1)=a(k+1)-a(k)$.",
+      "id": "odd-recurrence",
+      "lean_fragment": "else a005590 ((n + 2) / 2 + 1) - a005590 ((n + 2) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonnegative integer is fibbinary if its binary expansion has no two consecutive $1$ digits.",
+      "id": "fibbinary-definition",
+      "lean_fragment": "def a005590No11 (n : ℕ) : Prop := ∀ j : ℕ, (n >>> j) % 4 ≠ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every nonnegative integer $n$, $a(3n)=0$ if and only if $n$ is fibbinary.",
+      "id": "zero-set-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, a005590 (3 * n) = 0 ↔ a005590No11 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3aefa4fd1678bb114cf9faf057581aaa6c100434",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the signed recurrence and the binary condition and asks for the full equivalence over all natural numbers.",
+      "credit": "Ralf Stephan proposed the equivalence in OEIS A005590 on May 2, 2003. N. J. A. Sloane is the entry author. TrureTuring provides the cited formal proof.",
+      "motivation": "The conjecture locates zeros of a signed recurrence at multiples of three by inspecting the binary digits of the quotient.",
+      "statement": "Let $a\\colon\\mathbb{N}_0\\to\\mathbb{Z}$ be the sequence OEIS A005590, with $a(0)=0$ and $a(1)=1$. For every nonnegative integer $k$, it satisfies $a(2k)=a(k)$ and $a(2k+1)=a(k+1)-a(k)$.\n\nA nonnegative integer is fibbinary if its binary expansion has no two consecutive $1$ digits. Prove that for every nonnegative integer $n$, $a(3n)=0$ if and only if $n$ is fibbinary.",
+      "title": "Ralf Stephan’s fibbinary conjecture for the zeros of OEIS A005590 at multiples of three"
+    },
+    "zh": {
+      "contribution": "目标形式化带符号整数递推及二进制展开中无相邻两个一的条件，要求证明所有非负整数上的完整双向等价。",
+      "credit": "Ralf Stephan 于 2003 年 5 月 2 日在 OEIS A005590 提出猜想。N. J. A. Sloane 是条目作者。TrureTuring 提供所引形式化证明。",
+      "motivation": "这个猜想用下标除以三所得商的二进制展开，刻画带符号递推在三的倍数下标处的零值。",
+      "statement": "设 $a\\colon\\mathbb{N}_0\\to\\mathbb{Z}$ 为 OEIS 数列 A005590，其初值为 $a(0)=0$ 和 $a(1)=1$。对每个非负整数 $k$，均有 $a(2k)=a(k)$ 和 $a(2k+1)=a(k+1)-a(k)$。\n\n如果一个非负整数的二进制展开中没有相邻的两个 $1$，就称它为斐波那契二进制数。证明对每个非负整数 $n$，$a(3n)=0$ 当且仅当 $n$ 是斐波那契二进制数。",
+      "title": "Ralf Stephan 关于 OEIS A005590 三倍下标零值的斐波那契二进制数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165520-3F12-stephan-a005590-zero-set-fibbinary",
+  "review_scope": {
+    "boundary_cases": "The initial values give the two recurrences at k = 0. At n = 0, the index 3n is zero and every shifted bit pair has remainder zero.",
+    "correspondence": {
+      "conclusion": "The target requires a(3n) = 0 if and only if the binary expansion of n has no consecutive one bits.",
+      "correspondence": "The initial values and parity branches give the source recurrence. Right shift followed by remainder modulo four reads the bit pair at each offset.",
+      "definitions": "The sequence takes natural indices and integer values. The binary predicate requires that the adjacent pair at every offset has at least one zero bit.",
+      "hypotheses": "The index n ranges over the nonnegative integers. Lean uses the fixed recurrence and binary predicate and has no additional hypotheses on n.",
+      "reviewer": "site-review-enIQ6CQ2cd7OH1PUpP6ztBn5UEl_MEVP6B_i2zPHyFM",
+      "scope": "The source asks one independent question, the full zero-set equivalence at indices 3n. The nearby generating functions, growth assertion and partial recurrences are stated results.",
+      "source_statement": "A005590 FORMULA item 2 asserts the equivalence between a zero at 3n and n belonging to A003714. A005590 NAME and OFFSET specify the recurrence and the first index."
+    },
+    "dependencies": "The target imports Mathlib for natural and integer arithmetic and bit operations. The fixed TrureTuring theorem is the proof reference.",
+    "domains": "The sequence takes natural indices with integer values. The index n and the binary offset j both range over the natural numbers.",
+    "nonvacuity": "The two initial values and decreasing recursion fix the sequence. Zero and one pass the binary condition, and three fails it at the lowest pair.",
+    "preparer": "site-publication-3aefa4fd1678bb114cf9faf057581aaa6c100434",
+    "reviewer": "site-review-enIQ6CQ2cd7OH1PUpP6ztBn5UEl_MEVP6B_i2zPHyFM",
+    "source_sha256": "67bd4a583c6d8fb5640965a4c33cf092f5d079caccd03a97f515a974d5775fbf",
+    "target_digest": "c996d25efb7ce507de4544ef5545c9be4723dbbbfd4ad9076259443471d26156"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Stephan"
+    ],
+    "locator": "A005590, second item under FORMULA, beginning “Conjecture: a(3n)=0 iff n in A003714” and credited to Ralf Stephan on May 2, 2003. NAME gives the recurrence and OFFSET gives the starting index.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane is credited as the entry author. Ralf Stephan proposed the equivalence in the dated FORMULA item. Trureturing proves the equivalence for all nonnegative indices in the cited Lean theorem.",
+    "revision": "3aefa4fd1678bb114cf9faf057581aaa6c100434",
+    "sha256": "67bd4a583c6d8fb5640965a4c33cf092f5d079caccd03a97f515a974d5775fbf"
+  },
+  "source_digest": "67bd4a583c6d8fb5640965a4c33cf092f5d079caccd03a97f515a974d5775fbf",
+  "sources": {
+    "README.md": {
+      "sha256": "67bd4a583c6d8fb5640965a4c33cf092f5d079caccd03a97f515a974d5775fbf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The signed recurrence defining OEIS A005590. -/\ndef a005590 : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 =>\n      if (n + 2) % 2 = 0 then a005590 ((n + 2) / 2)\n      else a005590 ((n + 2) / 2 + 1) - a005590 ((n + 2) / 2)\ntermination_by n => n\ndecreasing_by all_goals omega\n\n/-- The two low bits are never both one after a right shift. -/\ndef a005590No11 (n : ℕ) : Prop := ∀ j : ℕ, (n >>> j) % 4 ≠ 3\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, a005590 (3 * n) = 0 ↔ a005590No11 n\n",
+    "state": "preparing",
+    "target_digest": "c996d25efb7ce507de4544ef5545c9be4723dbbbfd4ad9076259443471d26156"
+  },
+  "target_id": "proposition"
+}
