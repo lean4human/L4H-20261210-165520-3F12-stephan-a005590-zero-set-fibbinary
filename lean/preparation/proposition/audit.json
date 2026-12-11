@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The explicit cases for zero and one apply before either recursive parity branch.",
+      "clause": "sequence-and-initial-values",
+      "conclusion": "The first two branches yield a(0) = 0 and a(1) = 1 as specified in A005590 NAME.",
+      "definitions": "The Lean function has type ℕ → ℤ, which gives nonnegative indices and signed integer values.",
+      "dependencies": "The recurrence uses Mathlib natural arithmetic to decrease the index and integer arithmetic for its values.",
+      "hypotheses": "The initial values are data in the fixed sequence definition. They require no separate hypotheses.",
+      "nonvacuity": "The base cases and the decreasing parity recursion define a value at every natural index.",
+      "quantifiers": "The sequence is fixed, and its indices range over the natural numbers including zero.",
+      "scope_and_credit": "A005590 NAME and OFFSET specify the data. N. J. A. Sloane is credited as the OEIS entry author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the equation reads a(0) = a(0). At k = 1 it uses the recursive branch at index two.",
+      "clause": "even-recurrence",
+      "conclusion": "The even branch returns a(k), giving the even-index equation in A005590 NAME.",
+      "definitions": "For input 2k at least two, division by two yields k and the parity test succeeds.",
+      "dependencies": "The equation uses the zero branch and the even branch of the recurrence together with natural arithmetic.",
+      "hypotheses": "The index form 2k provides evenness, with k ranging over all natural numbers.",
+      "nonvacuity": "At index two the branch calls the defined a(1), so the recursive even case is realized.",
+      "quantifiers": "The even recurrence applies to every natural-number parameter k, including zero.",
+      "scope_and_credit": "A005590 NAME supplies the even-index equation as part of the sequence that Stephan used.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the initial values give 1 = 1 − 0. At k = 1 the branch applies at index three.",
+      "clause": "odd-recurrence",
+      "conclusion": "The odd branch subtracts a(k) from a(k + 1) in the order given in A005590 NAME.",
+      "definitions": "For odd input 2k + 1 at least three, division by two yields k, and subtraction is in ℤ.",
+      "dependencies": "The equation uses both initial values and the odd branch of the fixed integer-valued recurrence.",
+      "hypotheses": "The form 2k + 1 gives oddness. The recurrence allows any natural parameter k.",
+      "nonvacuity": "For k = 1 the branch gives a(3) = a(2) − a(1) = 0, a value in the defined sequence.",
+      "quantifiers": "The same recurrence sentence quantifies k over all natural numbers for the odd case.",
+      "scope_and_credit": "A005590 NAME fixes the subtraction order. The signed values in the entry include negative integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has only zero bits. Offsets above the highest one bit also read a zero pair.",
+      "clause": "fibbinary-definition",
+      "conclusion": "Forbidding remainder three at every offset gives the condition that no two one bits are adjacent.",
+      "definitions": "Shifting by j and reducing modulo four reads the adjacent pair starting at offset j. Remainder three encodes binary 11.",
+      "dependencies": "The Lean predicate uses natural right shift and remainder modulo four to inspect adjacent bits.",
+      "hypotheses": "The binary expansion is that of a nonnegative integer. Leading zeros preserve the absence of adjacent ones.",
+      "nonvacuity": "Zero and one satisfy the predicate. The natural number three fails it because its lowest pair is binary 11.",
+      "quantifiers": "The definition applies to every natural n and quantifies over every natural bit offset j.",
+      "scope_and_credit": "A003714 NAME gives the binary criterion and identifies it with the values of that OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sequence value is a(0) = 0 and every shifted bit pair has remainder zero.",
+      "clause": "zero-set-equivalence",
+      "conclusion": "The connective ↔ requires that the zero imply fibbinary membership and that fibbinary membership imply the zero.",
+      "definitions": "The left side evaluates the A005590 recurrence at 3 * n. The right side reads the adjacent binary digits of n.",
+      "dependencies": "The frozen target uses the two local definitions and Mathlib. The fixed TrureTuring result supplies a separate proof reference.",
+      "hypotheses": "Every natural n is eligible. The recurrence and the binary predicate are fixed definitions.",
+      "nonvacuity": "At n = 0 both sides hold. At n = 3 the source lists a(9) = −2, and the lowest bit pair of 3 is binary 11, so both sides are false.",
+      "quantifiers": "Lean binds every natural n, including zero, and uses the same n on both sides.",
+      "scope_and_credit": "Stephan proposed both directions in A005590 FORMULA on May 2, 2003. The cited TrureTuring statement proves the full equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79c7695977ea12264990b4e845ced7b53e2a0cb7f3f683f49da4b7721c645132",
+  "repository": "lean4human/L4H-20261210-165520-3F12-stephan-a005590-zero-set-fibbinary",
+  "reviewer_operation": "site-review-enIQ6CQ2cd7OH1PUpP6ztBn5UEl_MEVP6B_i2zPHyFM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A005590 NAME gives both initial values and both recurrences. OFFSET starts the index at zero, and the list contains negative values, in agreement with the integer codomain. FORMULA item 2 is the single conjecture in the supplied entry and states both directions. A003714 NAME, quoted in the archive, identifies its values by the absence of adjacent ones. The frozen README and Target cover the definitions, the full equivalence for every natural n, and the case n = 0.",
+  "source_digest": "67bd4a583c6d8fb5640965a4c33cf092f5d079caccd03a97f515a974d5775fbf",
+  "target_id": "proposition"
+}

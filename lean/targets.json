@@ -24,6 +24,30 @@
           "value": "这个猜想用下标除以三所得商的二进制数字，判断带符号递推数列在三的倍数下标处是否取零值。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial values give the two recurrences at k = 0. At n = 0, the index 3n is zero and every shifted bit pair has remainder zero.",
+        "correspondence": {
+          "conclusion": "The target requires a(3n) = 0 if and only if the binary expansion of n has no consecutive one bits.",
+          "correspondence": "The initial values and parity branches give the source recurrence. Right shift followed by remainder modulo four reads the bit pair at each offset.",
+          "definitions": "The sequence takes natural indices and integer values. The binary predicate requires that the adjacent pair at every offset has at least one zero bit.",
+          "hypotheses": "The index n ranges over the nonnegative integers. Lean uses the fixed recurrence and binary predicate and has no additional hypotheses on n.",
+          "reviewer": "site-review-enIQ6CQ2cd7OH1PUpP6ztBn5UEl_MEVP6B_i2zPHyFM",
+          "scope": "The source asks one independent question, the full zero-set equivalence at indices 3n. The nearby generating functions, growth assertion and partial recurrences are stated results.",
+          "source_statement": "A005590 FORMULA item 2 asserts the equivalence between a zero at 3n and n belonging to A003714. A005590 NAME and OFFSET specify the recurrence and the first index."
+        },
+        "dependencies": "The target imports Mathlib for natural and integer arithmetic and bit operations. The fixed TrureTuring theorem is the proof reference.",
+        "domains": "The sequence takes natural indices with integer values. The index n and the binary offset j both range over the natural numbers.",
+        "evidence": {
+          "audit_sha256": "5b778e41791df879b5cda623cec5f77c6113f4d0d8f76cf4f508db8da0d04755",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79c7695977ea12264990b4e845ced7b53e2a0cb7f3f683f49da4b7721c645132"
+        },
+        "nonvacuity": "The two initial values and decreasing recursion fix the sequence. Zero and one pass the binary condition, and three fails it at the lowest pair.",
+        "preparer": "site-publication-3aefa4fd1678bb114cf9faf057581aaa6c100434",
+        "reviewer": "site-review-enIQ6CQ2cd7OH1PUpP6ztBn5UEl_MEVP6B_i2zPHyFM",
+        "source_sha256": "67bd4a583c6d8fb5640965a4c33cf092f5d079caccd03a97f515a974d5775fbf",
+        "target_digest": "c996d25efb7ce507de4544ef5545c9be4723dbbbfd4ad9076259443471d26156"
+      },
       "source": {
         "authors": [
           "Ralf Stephan"
@@ -34,7 +58,7 @@
         "revision": "3aefa4fd1678bb114cf9faf057581aaa6c100434",
         "sha256": "67bd4a583c6d8fb5640965a4c33cf092f5d079caccd03a97f515a974d5775fbf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c996d25efb7ce507de4544ef5545c9be4723dbbbfd4ad9076259443471d26156"
     }
   }
